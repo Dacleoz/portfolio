@@ -1,0 +1,5 @@
+/* Source of styles.css: run "npm run build" after changing the classes in the pages */
+@import "tailwindcss" source(none);
+@source "./*.html";
+
+@keyframes blink { 50% { opacity: 0 } }

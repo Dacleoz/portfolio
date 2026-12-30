@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Matteo Zamò - Software developer</title>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;600;700&display=swap">
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="styles.css">
     <script src="https://cdn.jsdelivr.net/npm/htmx.org@2"></script>
 </head>
 <body class="mx-auto max-w-[1064px] px-5 font-['Roboto_Mono',monospace] text-sm text-zinc-800 antialiased md:text-[15px]">
@@ -30,7 +30,10 @@
             </figure>
             <div class="self-end">
                 <h1 class="mt-1 text-4xl leading-none font-bold md:my-4 md:text-7xl">Matteo Zamó</h1>
-                <p class="mt-2 font-semibold md:text-[25px]">Software developer</p>
+                <p class="mt-2 font-semibold whitespace-nowrap md:text-[25px]">
+                    <span class="sr-only">Software developer</span>
+                    <span aria-hidden="true"><span id="typed-role">Software developer</span><span class="ml-1 inline-block h-[1.1em] w-[0.5em] animate-[blink_1s_steps(1)_infinite] bg-teal-800 align-text-bottom motion-reduce:hidden"></span></span>
+                </p>
                 <p class="mt-2 text-xs text-zinc-600 md:mt-4 md:text-[15px]">28 years old · Udine, IT</p>
             </div>
             <div class="col-span-2 space-y-4 md:col-span-1">
@@ -53,6 +56,35 @@
         <p>© 2026 Matteo Zamó</p>
         <p><span class="mr-1 text-teal-800">●</span> Udine, IT</p>
     </footer>
+
+    <!-- Terminal effect: types and deletes the roles under the name -->
+    <script>
+        (async () => {
+            if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+            // Keep them within about 18 characters, so they fit on small phones
+            const roles = ['Software developer', 'Java & Quarkus'];
+            const target = document.getElementById('typed-role');
+            const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+
+            target.textContent = '';
+            await wait(500);
+
+            for (let i = 0; ; i = (i + 1) % roles.length) {
+                const role = roles[i];
+                for (let n = 1; n <= role.length; n++) {
+                    target.textContent = role.slice(0, n);
+                    await wait(60 + Math.random() * 60);
+                }
+                await wait(2200);
+                for (let n = role.length - 1; n >= 0; n--) {
+                    target.textContent = role.slice(0, n);
+                    await wait(35);
+                }
+                await wait(350);
+            }
+        })();
+    </script>
 
 </body>
 </html>

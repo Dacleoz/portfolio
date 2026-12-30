@@ -1,7 +1,11 @@
 <h2 class="mt-2 text-[28px] leading-tight font-bold md:text-[38px]">Personal projects</h2>
 <p class="mt-1 text-zinc-600">Two projects I built outside of work.</p>
 
-<div class="mt-6 grid items-start gap-4 md:grid-cols-2 md:gap-5">
+<!-- The card highlight, on mouse hover and keyboard focus, is set once here -->
+<div class="mt-6 grid items-start gap-4 md:grid-cols-2 md:gap-5
+    *:transition *:duration-300 *:hover:border-teal-800 *:hover:shadow-xl *:hover:shadow-teal-800/15 *:has-focus-visible:border-teal-800 *:has-focus-visible:shadow-xl *:has-focus-visible:shadow-teal-800/15
+    motion-safe:*:hover:-translate-y-1.5 motion-safe:*:has-focus-visible:-translate-y-1.5
+    [&_img]:transition [&_img]:duration-500 motion-safe:[&>:hover_img]:scale-105 motion-safe:[&>:has(:focus-visible)_img]:scale-105">
     <article class="overflow-hidden rounded-xl border border-zinc-200">
         <img src="images/quizone.webp" alt="Shiplog preview" class="aspect-4/3 w-full object-cover object-top">
         <div class="p-4 md:p-5">

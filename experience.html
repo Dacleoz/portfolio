@@ -10,10 +10,12 @@
 
     <section>
         <h3 class="mb-3 text-base font-semibold md:mb-4 md:text-[19px]">Work experience</h3>
-        <ol class="*:relative *:space-y-1 *:pl-[26px]">
+        <ol id="timeline" class="*:relative *:space-y-1 *:pl-[26px]">
             <li class="pb-7">
-                <span class="absolute top-3 -bottom-1 left-1 w-px bg-zinc-200"></span>
-                <span class="absolute top-1 left-0 size-[9px] rounded-full bg-teal-800"></span>
+                <span data-track class="absolute top-3 -bottom-1 left-1 w-px bg-zinc-200">
+                    <span class="block size-full origin-top scale-y-0 bg-teal-800 transition-[scale] duration-150 ease-out"></span>
+                </span>
+                <span data-dot class="absolute top-1 left-0 size-[9px] rounded-full bg-teal-800 transition duration-300 data-[lit=false]:bg-zinc-300 data-[lit=true]:scale-125"></span>
                 <p class="text-[10px] font-medium text-teal-800 uppercase md:text-[11px]">2022–Present</p>
                 <h4 class="font-semibold">Software Developer · The Business Game</h4>
                 <ul class="list-disc space-y-1 pl-5 text-zinc-600 marker:text-teal-800">
@@ -25,7 +27,7 @@
                 </ul>
             </li>
             <li>
-                <span class="absolute top-1 left-0 size-[9px] rounded-full border-[1.5px] border-teal-800 bg-white"></span>
+                <span data-dot class="absolute top-1 left-0 size-[9px] rounded-full border-[1.5px] border-teal-800 bg-white transition duration-300 data-[lit=false]:border-zinc-300 data-[lit=true]:scale-125 data-[lit=true]:bg-teal-800"></span>
                 <p class="text-[10px] text-zinc-600 uppercase md:text-[11px]">2021</p>
                 <h4 class="font-semibold">Backend Developer · Cogito Srl</h4>
                 <p class="text-zinc-600">University internship: development of REST APIs using the Symfony framework and Doctrine ORM for a platform designed to manage and track activities in the hospitality sector; this work also served as the basis for the final degree thesis.</p>
@@ -33,3 +35,26 @@
         </ol>
     </section>
 </div>
+
+<!-- Timeline effect: the line follows the scroll and lights up the dots it reaches.
+     It lives here because htmx loads this section after the page. -->
+<script>
+    (() => {
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+        const track = document.querySelector('#timeline [data-track]');
+        const line = track.firstElementChild;
+        const dots = document.querySelectorAll('#timeline [data-dot]');
+
+        const update = () => {
+            const tip = innerHeight * 0.6; // the line is drawn down to this height of the screen
+            const { top, height } = track.getBoundingClientRect();
+            line.style.scale = `1 ${Math.min(Math.max((tip - top) / height, 0), 1)}`;
+            dots.forEach(dot => dot.dataset.lit = dot.parentElement.getBoundingClientRect().top <= tip);
+        };
+
+        addEventListener('scroll', update, { passive: true });
+        addEventListener('resize', update);
+        update();
+    })();
+</script>
