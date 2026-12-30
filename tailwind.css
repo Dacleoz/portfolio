@@ -2,4 +2,24 @@
 @import "tailwindcss" source(none);
 @source "./*.html";
 
+/* Main color of links, lines and buttons. The dark theme has its own below */
+@theme {
+    --color-accent: #06717d;
+    --color-accent-hover: #05616b;
+}
+
+/* Dark theme: same classes, different colors */
+.dark {
+    color-scheme: dark;
+    --color-white: #18181b;
+    --color-zinc-100: #27272a;
+    --color-zinc-200: #3f3f46;
+    --color-zinc-300: #52525b;
+    --color-zinc-600: #a1a1aa;
+    --color-zinc-800: #e4e4e7;
+    --color-zinc-900: #fafafa;
+    --color-accent: #67c3cf;
+    --color-accent-hover: #93d7e0;
+}
+
 @keyframes blink { 50% { opacity: 0 } }
