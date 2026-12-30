@@ -13,7 +13,12 @@
             </span>
             <p class="text-sm text-zinc-600 uppercase">Direct email</p>
         </div>
-        <p class="my-4 font-bold break-all text-zinc-900 md:text-lg">matteo1226@gmail.com</p>
+        <p class="my-4 font-bold break-all text-zinc-900 md:text-lg">
+            matteo1226@gmail.com
+            <button onclick="navigator.clipboard.writeText('matteo1226@gmail.com'); this.querySelector('path').setAttribute('d', 'm4 12 5 5L20 6')" aria-label="Copy email" class="cursor-pointer align-middle max-md:hidden">
+                <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M9 9h12v12H9zM5 15H3V3h12v2"/></svg>
+            </button>
+        </p>
         <a href="mailto:matteo1226@gmail.com" class="flex h-11 items-center justify-between rounded-md bg-accent px-4 text-sm font-medium text-white hover:bg-accent-hover">
             Email me
             <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg>
